@@ -1,0 +1,18 @@
+$TTL 5
+@   IN      SOA     s1.amegohostings.test. admin.amegohostings.test. (
+                        2024052201 ; Serial
+                        10800      ; Refresh
+                        3600       ; Retry
+                        604800     ; Expire
+                        60 )       ; Minimum TTL
+
+@       IN      NS      s1.amegohostings.test.
+
+s1      IN      A       10.0.1.1
+s2      IN      A       10.0.1.2
+@	IN	A	10.0.1.1
+mail    IN  	A       10.0.1.1
+
+nube    IN      CNAME   s2
+
+@	IN	MX	10	mail.amegohostings.test.

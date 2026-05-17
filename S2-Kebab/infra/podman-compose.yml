@@ -1,0 +1,94 @@
+version: '3'
+
+services:
+  # 1. Base de Datos MySQL
+  db-amego:
+    image: mysql:8.0
+    container_name: BBDD
+    networks:
+      - red-amego
+    environment:
+      - MYSQL_ROOT_PASSWORD=amego
+      - MYSQL_DATABASE=amegohostingsdb
+      - MYSQL_USER=amegohostings
+      - MYSQL_PASSWORD=amego
+    volumes:
+      - ./mysql-data:/var/lib/mysql:Z
+    restart: always
+
+  # 2. Servidor de Correo (Postfix + Dovecot)
+  mail-amego:
+    image: mailserver/docker-mailserver:latest
+    container_name: servidor-correo
+    hostname: mail
+    domainname: amegohostings.es
+    networks:
+      - red-amego
+    ports:
+      - "25:25"
+      - "587:587"
+      - "993:993"
+    volumes:
+      - ./mail-data:/var/mail:Z
+      - ./mail-state:/var/mail-state:Z
+      - ./mail-config:/tmp/docker-mailserver:Z
+    environment:
+      - ENABLE_SPAMASSASSIN=0
+      - ENABLE_CLAMAV=0
+      - ONE_DIR=1
+      - OVERRIDE_HOSTNAME=mail.amegohostings.es
+    restart: always
+
+  # 3. Webmail Roundcube
+  webmail-amego:
+    image: roundcube/roundcubemail:latest
+    container_name: webmail
+    networks:
+      - red-amego
+    ports:
+      - "8081:80"
+    environment:
+      - ROUNDCUBEMAIL_IDENTITIES_LEVEL=3
+      - ROUNDCUBEMAIL_DB_TYPE=mysql
+      - ROUNDCUBEMAIL_DB_HOST=db-amego
+      # Actualizado para coincidir con el servicio db-amego
+      - ROUNDCUBEMAIL_DB_USER=amegohostings
+      - ROUNDCUBEMAIL_DB_PASSWORD=amego
+      - ROUNDCUBEMAIL_DB_NAME=amegohostingsdb
+      - ROUNDCUBEMAIL_SKIN=elastic
+      - ROUNDCUBEMAIL_DEFAULT_HOST=mail-amego
+      - ROUNDCUBEMAIL_SMTP_SERVER=mail-amego
+    depends_on:
+      - db-amego
+      - mail-amego
+    restart: always
+
+  # 4. Pagina web
+  amego-www:
+    build:
+      context: ./www
+      dockerfile: Dockerfile
+    container_name: web
+    networks:
+      - red-amego
+    ports:
+      - "8082:80"
+    volumes:
+      - ./www:/var/www/html:Z
+    restart: always
+
+  # 5. Panel de admin
+  panel-admin:
+    build: ./panel_admin
+    container_name: paneladmin
+    networks:
+      - red-amego
+    ports:
+      - "8084:80"
+    volumes:
+      - ./panel_admin:/var/www/html:Z
+    restart: always
+
+networks:
+  red-amego:
+    driver: bridge

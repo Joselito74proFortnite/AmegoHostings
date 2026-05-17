@@ -1,0 +1,12 @@
+$TTL 5
+@   IN      SOA     s1.amego.test. admin.amego.test. (
+                        2024052201 ; Serial
+                        10800
+                        3600
+                        604800
+                        60 )
+
+@       IN      NS      s1.amego.test.
+
+1       IN      PTR     s1.amego.test.
+2       IN      PTR     s2.amego.test.

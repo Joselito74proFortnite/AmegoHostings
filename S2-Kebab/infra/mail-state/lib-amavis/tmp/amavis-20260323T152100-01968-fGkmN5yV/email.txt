@@ -1,0 +1,21 @@
+Received: from webmail.amegohostings.test (unknown [10.89.0.6])
+	(Authenticated sender: soporte@amegohostings.test)
+	by mail.amegohostings.test (Postfix) with ESMTPA id AF381100206
+	for <hamza@amegohostings.test>; Mon, 23 Mar 2026 15:21:00 +0000 (UTC)
+MIME-Version: 1.0
+Date: Mon, 23 Mar 2026 16:21:00 +0100
+From: soporte@amegohostings.test
+To: hamza@amegohostings.test
+Subject: resolucion problemas servidores
+Message-ID: <a9652183a0e5473381d259c24b940df5@amegohostings.test>
+X-Sender: soporte@amegohostings.test
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+
+Buenos dias Hamza hemos recibido tu solicitud de renovacion de dominio, 
+pasaremos a procesarla en los proximos dias.
+
+Un saludo,
+
+AMEGOHOSTINGS

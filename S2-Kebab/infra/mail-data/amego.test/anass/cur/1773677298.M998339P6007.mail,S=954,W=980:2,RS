@@ -1,0 +1,26 @@
+Return-Path: <hamza@amego.test>
+Delivered-To: anass@amego.test
+Received: from mail.amego.test
+	by mail.amego.test with LMTP
+	id jo5sO/IquGl3FwAAZU03Dg
+	(envelope-from <hamza@amego.test>)
+	for <anass@amego.test>; Mon, 16 Mar 2026 16:08:18 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by mail.amego.test (Postfix) with ESMTP id DD281CCD66
+	for <anass@amego.test>; Mon, 16 Mar 2026 16:08:18 +0000 (UTC)
+Received: from webmail.amego.test (unknown [10.89.0.4])
+	(Authenticated sender: hamza@amego.test)
+	by mail.amego.test (Postfix) with ESMTPA id A3B8ACCD5C
+	for <anass@amego.test>; Mon, 16 Mar 2026 16:08:18 +0000 (UTC)
+MIME-Version: 1.0
+Date: Mon, 16 Mar 2026 17:08:18 +0100
+From: hamza@amego.test
+To: anass@amego.test
+Subject: Tene segarro?
+Message-ID: <51f59851f67956b1369e91fbdf4b6e78@amego.test>
+X-Sender: hamza@amego.test
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+
+Y si vuscuo encuntro aehh

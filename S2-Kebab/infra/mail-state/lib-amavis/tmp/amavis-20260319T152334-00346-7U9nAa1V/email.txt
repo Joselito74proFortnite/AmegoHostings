@@ -1,0 +1,16 @@
+Received: from webmail.amegohostings.test (unknown [10.89.0.6])
+	(Authenticated sender: hamza@amegohostings.test)
+	by mail.amegohostings.test (Postfix) with ESMTPA id 97BB31001C7
+	for <josejimenez@elpuig.xeill.net>; Thu, 19 Mar 2026 15:23:34 +0000 (UTC)
+MIME-Version: 1.0
+Date: Thu, 19 Mar 2026 16:23:34 +0100
+From: hamza@amegohostings.test
+To: josejimenez@elpuig.xeill.net
+Subject: asdasd
+Message-ID: <c46dc79d7b538960a0a8ffd68a4439cc@amegohostings.test>
+X-Sender: hamza@amegohostings.test
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+
+asdasdagaggagagaggagag

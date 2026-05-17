@@ -1,0 +1,246 @@
+[2026-05-15 17:38:10] Iniciando deploy: subdominio=test-host-internal puerto=8100
+Iniciando despliegue para: test-host-internal.amegohostings.es
+Plantilla copiada correctamente.
+Archivo .env generado.
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'test-host-internal_cliente-web']
+Error: test-host-internal_cliente-web: image not known
+podman build -f ./www/Dockerfile -t test-host-internal_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT test-host-internal_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=test-host-internal', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-test-host-internal -d --label io.podman.compose.config-hash=965f1f7a63e5431eb7f63bc7791778f468ae40e148dd3058b5ad0efbeb30def6 --label io.podman.compose.project=test-host-internal --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@test-host-internal.service --label com.docker.compose.project=test-host-internal --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/test-host-internal --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/test-host-internal/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8100:80 --restart always test-host-internal_cliente-web
+8c5ab66afeab3d43044b56c8de7db543c31b32c607e80eccee1a09c29fbcc3c9
+exit code: 0
+Despliegue de test-host-internal.amegohostings.es completado con Podman Compose en puerto 8100
+[2026-05-15 17:57:00] Iniciando deploy: subdominio=cliente-final puerto=8100
+Iniciando despliegue para: cliente-final.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/cliente-final
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'cliente-final_cliente-web']
+Error: cliente-final_cliente-web: image not known
+podman build -f ./www/Dockerfile -t cliente-final_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT cliente-final_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=cliente-final', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-cliente-final -d --label io.podman.compose.config-hash=8c4f4821d3a8607f7b6dcbd4d7a1e7ac6da2d1d4a94757edd561b6c415c59b94 --label io.podman.compose.project=cliente-final --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@cliente-final.service --label com.docker.compose.project=cliente-final --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/cliente-final --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/cliente-final/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8100:80 --restart always cliente-final_cliente-web
+6206494dac81add86f2a7e80e618e640fba68a1e20c8c05c839ed043d5c10a5c
+exit code: 0
+Despliegue de cliente-final.amegohostings.es completado en puerto 8100
+[2026-05-15 18:06:40] Iniciando deploy: subdominio=mitiendaamegohostingses puerto=8101
+Iniciando despliegue para: mitiendaamegohostingses.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/mitiendaamegohostingses
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'mitiendaamegohostingses_cliente-web']
+Error: mitiendaamegohostingses_cliente-web: image not known
+podman build -f ./www/Dockerfile -t mitiendaamegohostingses_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT mitiendaamegohostingses_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=mitiendaamegohostingses', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-mitiendaamegohostingses -d --label io.podman.compose.config-hash=149b844cc612b78c82ed0246341cf94b0d2a6f79a41dda3885e846b244fd848f --label io.podman.compose.project=mitiendaamegohostingses --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@mitiendaamegohostingses.service --label com.docker.compose.project=mitiendaamegohostingses --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/mitiendaamegohostingses --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/mitiendaamegohostingses/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8101:80 --restart always mitiendaamegohostingses_cliente-web
+1a08213ac13c787ef76e0e6fa760cab4c587508f1f04d265a8a89b79729afb3b
+exit code: 0
+Despliegue de mitiendaamegohostingses.amegohostings.es completado en puerto 8101
+[2026-05-16 15:31:48] Iniciando deploy: subdominio=rubencinamegohostingses puerto=8100
+Iniciando despliegue para: rubencinamegohostingses.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/rubencinamegohostingses
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'rubencinamegohostingses_cliente-web']
+Error: rubencinamegohostingses_cliente-web: image not known
+podman build -f ./www/Dockerfile -t rubencinamegohostingses_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT rubencinamegohostingses_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/rubencinamegohostingses_cliente-web:latest
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=rubencinamegohostingses', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-rubencinamegohostingses -d --label io.podman.compose.config-hash=6c58d1bd0d993d1d639e66489e0d7bf265ceee14af5d20f79d2c75d9c4bfb880 --label io.podman.compose.project=rubencinamegohostingses --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@rubencinamegohostingses.service --label com.docker.compose.project=rubencinamegohostingses --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/rubencinamegohostingses --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/rubencinamegohostingses/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8100:80 --restart always rubencinamegohostingses_cliente-web
+c7fec026906b5c0cf1f6ffcd12fdfacf3925940a3dacbd6362640c6a8985f3a9
+exit code: 0
+nginx.service is not active, cannot reload.
+Despliegue de rubencinamegohostingses.amegohostings.es completado en puerto 8100
+[2026-05-16 16:43:49] Iniciando deploy: subdominio=bithubamegohostingses puerto=8100
+Iniciando despliegue para: bithubamegohostingses.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/bithubamegohostingses
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'bithubamegohostingses_cliente-web']
+Error: bithubamegohostingses_cliente-web: image not known
+podman build -f ./www/Dockerfile -t bithubamegohostingses_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT bithubamegohostingses_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/bithubamegohostingses_cliente-web:latest
+Successfully tagged localhost/rubencinamegohostingses_cliente-web:latest
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=bithubamegohostingses', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-bithubamegohostingses -d --label io.podman.compose.config-hash=c87b0c546669048fdcb8fb2b8ce07b4ac5642a38570b4a25ba9950bee5d7a9a1 --label io.podman.compose.project=bithubamegohostingses --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@bithubamegohostingses.service --label com.docker.compose.project=bithubamegohostingses --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/bithubamegohostingses --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/bithubamegohostingses/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8100:80 --restart always bithubamegohostingses_cliente-web
+7f4abadc8d2d4ee9f64da358f1d4fef1cb4e2a97cb86fa4c23f25ef696862f3e
+exit code: 0
+Despliegue de bithubamegohostingses.amegohostings.es completado en puerto 8100
+[2026-05-17 12:48:26] Iniciando deploy: subdominio=gitanacos puerto=8101
+Iniciando despliegue para: gitanacos.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/gitanacos
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'gitanacos_cliente-web']
+Error: gitanacos_cliente-web: image not known
+podman build -f ./www/Dockerfile -t gitanacos_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT gitanacos_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/gitanacos_cliente-web:latest
+Successfully tagged localhost/bithubamegohostingses_cliente-web:latest
+Successfully tagged localhost/rubencinamegohostingses_cliente-web:latest
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=gitanacos', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-gitanacos -d --label io.podman.compose.config-hash=70404c7b274e80bbf05b63f2b821b1c109fa0928a28d55bf6bd568a4fb94c386 --label io.podman.compose.project=gitanacos --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@gitanacos.service --label com.docker.compose.project=gitanacos --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/gitanacos --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/gitanacos/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8101:80 --restart always gitanacos_cliente-web
+abddea385056c255fbe2876a1e98c4805557b28c53ca94d61c8f45dfe540df78
+exit code: 0
+nginx.service is not active, cannot reload.
+Despliegue de gitanacos.amegohostings.es completado en puerto 8101
+[2026-05-17 13:09:04] Iniciando deploy: subdominio=pepapig puerto=8102
+Iniciando despliegue para: pepapig.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/pepapig
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'pepapig_cliente-web']
+Error: pepapig_cliente-web: image not known
+podman build -f ./www/Dockerfile -t pepapig_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT pepapig_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/pepapig_cliente-web:latest
+Successfully tagged localhost/gitanacos_cliente-web:latest
+Successfully tagged localhost/bithubamegohostingses_cliente-web:latest
+Successfully tagged localhost/rubencinamegohostingses_cliente-web:latest
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=pepapig', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-pepapig -d --label io.podman.compose.config-hash=bbdd5dc1f80e3a5b6b823d3e6da8a396fa01f3203496c95408458774fab02c68 --label io.podman.compose.project=pepapig --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@pepapig.service --label com.docker.compose.project=pepapig --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/pepapig --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/pepapig/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8102:80 --restart always pepapig_cliente-web
+8f27949b93c62389a31c605f06951b4984efe66bc027cc512977f1a93a1f0b59
+exit code: 0
+Despliegue de pepapig.amegohostings.es completado en puerto 8102
+[2026-05-17 20:35:12] Iniciando deploy: subdominio=segarro puerto=8100
+Iniciando despliegue para: segarro.amegohostings.es
+Plantilla copiada correctamente.
+Ejecutando podman-compose desde: /root/amego-infra/clientes/segarro
+podman-compose version: 1.0.6
+['podman', '--version', '']
+using podman version: 4.9.3
+** excluding:  set()
+['podman', 'inspect', '-t', 'image', '-f', '{{.Id}}', 'segarro_cliente-web']
+Error: segarro_cliente-web: image not known
+podman build -f ./www/Dockerfile -t segarro_cliente-web ./www
+STEP 1/2: FROM php:8.2-apache
+STEP 2/2: RUN docker-php-ext-install mysqli pdo_mysql && docker-php-ext-enable mysqli pdo_mysql
+--> Using cache e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+COMMIT segarro_cliente-web
+--> e8b8ff779a25
+Successfully tagged localhost/segarro_cliente-web:latest
+Successfully tagged localhost/pepapig_cliente-web:latest
+Successfully tagged localhost/gitanacos_cliente-web:latest
+Successfully tagged localhost/bithubamegohostingses_cliente-web:latest
+Successfully tagged localhost/rubencinamegohostingses_cliente-web:latest
+Successfully tagged localhost/mitiendaamegohostingses_cliente-web:latest
+Successfully tagged localhost/cliente-final_cliente-web:latest
+Successfully tagged localhost/test-host-internal_cliente-web:latest
+Successfully tagged localhost/testamigo_cliente-web:latest
+Successfully tagged localhost/amego-infra_amego-www:latest
+e8b8ff779a25cd217a9abcf4d8dae1230ae261c4c524509715124e00869aac6b
+exit code: 0
+['podman', 'ps', '--filter', 'label=io.podman.compose.project=segarro', '-a', '--format', '{{ index .Labels "io.podman.compose.config-hash"}}']
+['podman', 'network', 'exists', 'red-amego']
+podman run --name=web-segarro -d --label io.podman.compose.config-hash=b855c1d65148f2dec2be6ff37fcd9725ca85d519d25907817785eccb100a3515 --label io.podman.compose.project=segarro --label io.podman.compose.version=1.0.6 --label PODMAN_SYSTEMD_UNIT=podman-compose@segarro.service --label com.docker.compose.project=segarro --label com.docker.compose.project.working_dir=/root/amego-infra/clientes/segarro --label com.docker.compose.project.config_files=podman-compose.yml --label com.docker.compose.container-number=1 --label com.docker.compose.service=cliente-web -v /root/amego-infra/clientes/segarro/www:/var/www/html:Z --net red-amego --network-alias cliente-web -p 8100:80 --restart always segarro_cliente-web
+2781baa1fe12b5ff2eb40e543a23fe2cb0e283538745d1d95f6e83dafce9e96c
+exit code: 0
+Despliegue de segarro.amegohostings.es completado en puerto 8100

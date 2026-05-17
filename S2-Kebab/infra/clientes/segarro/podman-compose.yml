@@ -1,0 +1,18 @@
+version: '3'
+services:
+  cliente-web:
+    build:
+      context: ./www
+      dockerfile: Dockerfile
+    container_name: web-${CLIENT_NAME} 
+    networks:
+      - red-amego
+    ports:
+      - "${PORT}:80"
+    volumes:
+      - ./www:/var/www/html:Z
+    restart: always
+
+networks:
+  red-amego:
+    external: true

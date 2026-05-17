@@ -1,0 +1,21 @@
+version: '3'
+services:
+  cliente-web:
+    build:
+      context: ./www
+      dockerfile: Dockerfile
+    container_name: web-${CLIENT_NAME} 
+    networks:
+      - red-amego
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./www:/var/www/html:Z
+    entrypoint: [""]
+    working_dir: /var/www/html/Proyecto-DAW/frontend
+    command: sh -c "npm install && npm run dev"
+    restart: always
+
+networks:
+  red-amego:
+    external: true

@@ -1,0 +1,9 @@
+zone "amegohostings.test" IN {
+        type master;
+        file "amego.directa";
+};
+
+zone "1.0.10.in-addr.arpa" IN {
+	type master;
+	file "amego.inversa";
+};

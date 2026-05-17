@@ -1,0 +1,132 @@
+# --- OPTIMIZACIÓN ---
+proxy_headers_hash_max_size 1024;
+proxy_headers_hash_bucket_size 128;
+
+# ==========================================================
+# BLOQUES HTTP (PUERTO 80) - TRÁFICO LOCAL / DESVÍOS
+# ==========================================================
+
+# WEB PRINCIPAL
+server {
+    listen 80;
+    listen [::]:80;
+    server_name amegohostings.es;
+
+    location / {
+        proxy_pass http://10.0.1.2:8082;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# ADMIN
+server {
+    listen 80;
+    server_name admin.amegohostings.es;
+
+    location / {
+        proxy_pass http://10.0.1.2:8084;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# WEBMAIL
+server {
+    listen 80;
+    server_name webmail.amegohostings.es;
+
+    location / {
+        proxy_pass http://10.0.1.2:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# CLIENTES Y OTROS (*.amegohostings.es)
+server {
+    listen 80;
+    server_name *.amegohostings.es;
+
+    location / {
+        proxy_pass http://10.0.1.2:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# ==========================================================
+# BLOQUES HTTPS (PUERTO 443) - ENTRADA DESDE EL TÚNEL
+# ==========================================================
+
+# WEB PRINCIPAL (HTTPS)
+server {
+    listen 443 ssl default_server;
+    server_name amegohostings.es;
+    ssl_certificate /etc/letsencrypt/live/amegohostings.es/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/amegohostings.es/privkey.pem;
+
+    location / {
+        proxy_pass http://10.0.1.2:8082;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+# ADMIN (HTTPS)
+server {
+    listen 443 ssl;
+    server_name admin.amegohostings.es;
+    ssl_certificate /etc/letsencrypt/live/amegohostings.es/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/amegohostings.es/privkey.pem;
+
+    location / {
+        proxy_pass http://10.0.1.2:8084;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+# WEBMAIL (HTTPS)
+server {
+    listen 443 ssl;
+    server_name webmail.amegohostings.es;
+    ssl_certificate /etc/letsencrypt/live/amegohostings.es/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/amegohostings.es/privkey.pem;
+
+    location / {
+        proxy_pass http://10.0.1.2:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+# COMODÍN PARA BITHUB Y OTROS (*.amegohostings.es) (HTTPS)
+server {
+    listen 443 ssl;
+    server_name *.amegohostings.es;
+    ssl_certificate /etc/letsencrypt/live/amegohostings.es/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/amegohostings.es/privkey.pem;
+
+    location / {
+        proxy_pass http://10.0.1.2:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
